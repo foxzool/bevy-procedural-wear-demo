@@ -269,15 +269,15 @@ fn setup_scene(
         Transform::from_xyz(5.0, 7.5, 6.5).looking_at(Vec3::ZERO, Vec3::Y),
     ));
 
-    // Cool sky fill light
+    // Symmetric cool sky fill light centered on X so both clusters receive identical fill
     commands.spawn((
         PointLight {
-            intensity: 95_000.0,
-            range: 25.0,
-            color: Color::srgb(0.72, 0.84, 1.0),
+            intensity: 110_000.0,
+            range: 28.0,
+            color: Color::srgb(0.74, 0.85, 1.0),
             ..default()
         },
-        Transform::from_xyz(-5.5, 5.0, 4.5),
+        Transform::from_xyz(0.0, 5.5, 6.2),
     ));
 
     // Camera framing both clusters symmetrically (offscreen RenderTarget when --capture is set)
